@@ -14,6 +14,7 @@ def random_image(
     width: int = 300,
     height: int = 300,
     download: bool = False,
+    download_extension: str = "jpg",
     mode: str = "rgb",
 ):
     category = process_category(category)
@@ -24,9 +25,13 @@ def random_image(
     pil = Image.open(BytesIO(response.content)).resize((width, height)).convert(mode)
 
     if download:
+        download_extension = download_extension.lower()
+        if download_extension not in {"jpg", "png"}:
+            raise Exception("Please use jpg or png extension to download images.")
+
         import uuid
 
-        filename = str(uuid.uuid4()) + ".jpg"
+        filename = str(uuid.uuid4()) + "." + download_extension
         pil.save(filename)
 
     if as_numpy:
