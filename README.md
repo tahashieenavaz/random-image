@@ -68,8 +68,8 @@ image = random_image(width=512, height=512)
 - dog
 - rabbit
 
-## Copyright
+## Copyright and Attribution
 
-The images are all drawn out of free images of [Unsplash.com](https://unsplash.com), needless to say we do not claim the ownership of images.
+All images provided by this project are sourced from [Unsplash](https://unsplash.com/). We do not claim ownership or copyright over these images. All image rights remain with their respective original creators and are subject to Unsplash's licensing terms.
 
-All other rights are reserved for Taha Shieenavaz.
+All other rights to this project are reserved by **Taha Shieenavaz**.
