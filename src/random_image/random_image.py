@@ -4,6 +4,7 @@ from io import BytesIO
 from PIL import Image
 from random_image.functions import random_image_url
 from random_image.functions import process_category
+from random_image.functions import process_mode
 
 
 def random_image(
@@ -13,8 +14,10 @@ def random_image(
     width: int = 300,
     height: int = 300,
     download: bool = True,
+    mode: str = "rgb",
 ):
     category = process_category(category)
+    mode = process_mode(mode)
     image_url = random_image_url(category)
     response = requests.get(image_url)
     response.raise_for_status()
