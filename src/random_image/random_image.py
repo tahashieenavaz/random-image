@@ -39,6 +39,6 @@ def random_image(
         import numpy
         import torch
 
-        return torch.from_numpy(numpy.asarray(pil))
+        return torch.from_numpy(numpy.array(pil))
 
     return pil
