@@ -19,7 +19,11 @@ pip install -e .
 
 ## Configuration
 
-```py
+The `random_image()` function provides several configuration options to customize image selection, output format, and dimensions.
+
+### Function Signature
+
+```python
 def random_image(
     category: Optional[str] = None,
     as_numpy: bool = False,
@@ -27,6 +31,35 @@ def random_image(
     width: int = 300,
     height: int = 300,
 ):
+```
+
+### Parameters
+
+| Parameter | Type | Default | Description |
+|:----------|:-----|:--------|:------------|
+| `category` | `Optional[str]` | `None` | Specifies the category from which to retrieve a random image. If omitted, an image is selected from any available category. |
+| `as_numpy` | `bool` | `False` | If `True`, returns the image as a NumPy array. |
+| `as_tensor` | `bool` | `False` | If `True`, returns the image as a PyTorch tensor. |
+| `width` | `int` | `300` | Specifies the desired image width in pixels. |
+| `height` | `int` | `300` | Specifies the desired image height in pixels. |
+
+### Usage Examples
+
+```python
+# Retrieve a random image using default settings
+image = random_image()
+
+# Retrieve an image from a specific category
+image = random_image(category="nature")
+
+# Retrieve an image as a NumPy array
+image = random_image(as_numpy=True)
+
+# Retrieve an image as a PyTorch tensor
+image = random_image(as_tensor=True)
+
+# Specify custom image dimensions
+image = random_image(width=512, height=512)
 ```
 
 ## Supported Image Classes (Categories)
