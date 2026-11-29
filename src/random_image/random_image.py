@@ -27,8 +27,7 @@ def random_image(
         import uuid
 
         filename = str(uuid.uuid4()) + ".jpg"
-        with open(filename, "wb") as handler:
-            handler.write(response.content)
+        pil.save(filename)
 
     if as_numpy:
         import numpy
