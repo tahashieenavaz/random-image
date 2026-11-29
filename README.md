@@ -62,6 +62,9 @@ image = random_image(as_tensor=True)
 
 # Specify custom image dimensions
 image = random_image(width=512, height=512)
+
+# Get a random car image and save it on the disk
+image = random_image(category="car", download=True)
 ```
 
 ## Supported Image Classes (Categories)
