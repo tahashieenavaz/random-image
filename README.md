@@ -13,6 +13,6 @@ pip install random-image
 ### Installation From Source
 
 ```bash
-git clone 
+git clone git@github.com:tahashieenavaz/random-image.git
 pip install -e .
 ```
