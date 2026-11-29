@@ -7,13 +7,17 @@ from random_image.functions import process_category
 
 
 def random_image(
-    category: Optional[str] = None, as_numpy: bool = False, as_tensor: bool = False
+    category: Optional[str] = None,
+    as_numpy: bool = False,
+    as_tensor: bool = False,
+    width: int = 300,
+    height: int = 300,
 ):
     category = process_category(category)
     image_url = random_image_url(category)
     response = requests.get(image_url)
     response.raise_for_status()
-    pil = Image.open(BytesIO(response.content))
+    pil = Image.open(BytesIO(response.content)).resize((width, height))
 
     if as_numpy:
         import numpy
