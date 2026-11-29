@@ -12,12 +12,20 @@ def random_image(
     as_tensor: bool = False,
     width: int = 300,
     height: int = 300,
+    download: bool = True,
 ):
     category = process_category(category)
     image_url = random_image_url(category)
     response = requests.get(image_url)
     response.raise_for_status()
     pil = Image.open(BytesIO(response.content)).resize((width, height))
+
+    if download:
+        import uuid
+
+        filename = str(uuid.uuid4()) + ".jpg"
+        with open(filename, "wb") as handler:
+            handler.write(response.content)
 
     if as_numpy:
         import numpy
