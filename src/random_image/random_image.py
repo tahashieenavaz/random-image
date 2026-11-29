@@ -16,6 +16,7 @@ def random_image(
     download: bool = False,
     download_extension: str = "jpg",
     mode: str = "rgb",
+    channel_first: bool = True,
 ):
     category = process_category(category)
     mode = process_mode(mode)
@@ -43,6 +44,11 @@ def random_image(
         import numpy
         import torch
 
-        return torch.from_numpy(numpy.array(pil))
+        tensor_image = torch.from_numpy(numpy.array(pil))
+
+        if channel_first:
+            return tensor_image.permute(2, 0, 1)
+
+        return tensor_image
 
     return pil
