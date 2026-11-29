@@ -50,6 +50,8 @@ def random_image(
 ### Usage Examples
 
 ```python
+from random_image import random_image
+
 # Retrieve a random image using default settings
 image = random_image()
 
