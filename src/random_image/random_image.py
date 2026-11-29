@@ -25,6 +25,7 @@ def random_image(
         return numpy.asarray(pil)
 
     if as_tensor:
+        import numpy
         import torch
 
         return torch.from_numpy(numpy.asarray(pil))
