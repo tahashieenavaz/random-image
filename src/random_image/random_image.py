@@ -38,6 +38,9 @@ def random_image(
     if as_numpy:
         import numpy
 
+        if channel_first:
+            return numpy.asarray(pil).transpose(2, 0, 1)
+
         return numpy.asarray(pil)
 
     if as_tensor:
