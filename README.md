@@ -30,6 +30,7 @@ def random_image(
     as_tensor: bool = False,
     width: int = 300,
     height: int = 300,
+    download: bool = False
 ):
 ```
 
@@ -42,6 +43,7 @@ def random_image(
 | `as_tensor` | `bool` | `False` | If `True`, returns the image as a PyTorch tensor. |
 | `width` | `int` | `300` | Specifies the desired image width in pixels. |
 | `height` | `int` | `300` | Specifies the desired image height in pixels. |
+| `download` | `bool` | `False` | If true the random image will be downloaded and stored with a random name. |
 
 ### Usage Examples
 
