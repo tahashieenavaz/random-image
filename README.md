@@ -30,7 +30,8 @@ def random_image(
     as_tensor: bool = False,
     width: int = 300,
     height: int = 300,
-    download: bool = False
+    download: bool = False,
+    mode: str = "rgb"
 ):
 ```
 
@@ -44,6 +45,7 @@ def random_image(
 | `width` | `int` | `300` | Specifies the desired image width in pixels. |
 | `height` | `int` | `300` | Specifies the desired image height in pixels. |
 | `download` | `bool` | `False` | If true the random image will be downloaded and stored with a random name. |
+| `mode` | `str` | `rgb` | Converts the image to different color modes. Available modes: `rgb`, `rgba`, `gray`, `grayalpha`, `cmyk`, `hsv` |
 
 ### Usage Examples
 
