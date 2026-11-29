@@ -21,7 +21,7 @@ def random_image(
     image_url = random_image_url(category)
     response = requests.get(image_url)
     response.raise_for_status()
-    pil = Image.open(BytesIO(response.content)).resize((width, height))
+    pil = Image.open(BytesIO(response.content)).resize((width, height)).convert(mode)
 
     if download:
         import uuid
