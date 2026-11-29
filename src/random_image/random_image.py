@@ -1,5 +1,5 @@
 import random
-import urllib
+import importlib
 import yaml
 import requests
 from typing import Optional
@@ -10,7 +10,7 @@ from PIL import Image
 
 @cache
 def repository_path(glob: Optional[str] = None):
-    base_path = urllib.resources.files("random_image").joinpath(f"repository")
+    base_path = importlib.resources.files("random_image").joinpath(f"repository")
     if glob is not None:
         return base_path.glob(glob)
     return base_path
@@ -31,7 +31,7 @@ def process_category(category: Optional[str] = None):
 @cache
 def image_urls(category: str):
     with (
-        urllib.resources.files("random_image")
+        importlib.resources.files("random_image")
         .joinpath(f"repository/{category}.yaml")
         .open() as stream
     ):
