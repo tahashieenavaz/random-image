@@ -13,7 +13,7 @@ def random_image(
     as_tensor: bool = False,
     width: int = 300,
     height: int = 300,
-    download: bool = True,
+    download: bool = False,
     mode: str = "rgb",
 ):
     category = process_category(category)
