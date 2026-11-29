@@ -55,11 +55,11 @@ def random_image(
     if as_numpy:
         import numpy
 
-        return numpy.array(pil)
+        return numpy.asarray(pil)
 
     if as_tensor:
-        import torchvision
+        import torch
 
-        return torchvision.io.read_image(pil)
+        return torch.from_numpy(numpy.asarray(pil))
 
     return pil
