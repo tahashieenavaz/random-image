@@ -27,17 +27,25 @@ def process_category(category: Optional[str] = None):
         return category
     return random.choice(list_categories())
 
+
 @cache
 def image_urls(category: str):
-    with urllib.resources.files("random_image").joinpath(f"repository/{category}.yaml").open() as stream):
+    with (
+        urllib.resources.files("random_image")
+        .joinpath(f"repository/{category}.yaml")
+        .open() as stream
+    ):
         image_urls = yaml.safe_load(stream=stream)
         return image_urls
 
+
 def random_image_url(category: str):
     return random.choice(image_urls(category))
- 
 
-def random_image(category: Optional[str] = None, as_numpy: bool = False, as_tensor: bool = False):
+
+def random_image(
+    category: Optional[str] = None, as_numpy: bool = False, as_tensor: bool = False
+):
     category = process_category(category)
     image_url = random_image_url(category)
     response = requests.get(image_url)
@@ -46,10 +54,12 @@ def random_image(category: Optional[str] = None, as_numpy: bool = False, as_tens
 
     if as_numpy:
         import numpy
+
         return numpy.array(pil)
 
     if as_tensor:
         import torchvision
+
         return torchvision.io.read_image(pil)
 
     return pil
