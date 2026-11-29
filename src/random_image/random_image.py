@@ -1,46 +1,9 @@
-import random
-import importlib
-import yaml
 import requests
 from typing import Optional
-from functools import cache
 from io import BytesIO
 from PIL import Image
-
-
-@cache
-def repository_path(glob: Optional[str] = None):
-    base_path = importlib.resources.files("random_image").joinpath(f"repository")
-    if glob is not None:
-        return base_path.glob(glob)
-    return base_path
-
-
-@cache
-def list_categories():
-    yaml_files_generator = repository_path(glob="*.yaml")
-    return list(map(lambda x: x.name.replace(".yaml", ""), yaml_files_generator))
-
-
-def process_category(category: Optional[str] = None):
-    if category is not None:
-        return category
-    return random.choice(list_categories())
-
-
-@cache
-def image_urls(category: str):
-    with (
-        importlib.resources.files("random_image")
-        .joinpath(f"repository/{category}.yaml")
-        .open() as stream
-    ):
-        image_urls = yaml.safe_load(stream=stream)
-        return image_urls
-
-
-def random_image_url(category: str):
-    return random.choice(image_urls(category))
+from random_image.functions import random_image_url
+from random_image.functions import process_category
 
 
 def random_image(
