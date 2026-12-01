@@ -76,6 +76,7 @@ image = random_image(category="car", download=True)
 - car
 - dog
 - rabbit
+- nature
 
 ## Copyright and Attribution
 
